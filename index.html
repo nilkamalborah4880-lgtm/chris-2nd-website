@@ -14,6 +14,7 @@
 <link rel="icon" href="avatar.jpg">
 <title>Rush Fitness Global</title>
 <meta name="description" content="Chris Michael Rushing coaches men and teams to get stronger, stay calm under pressure, and lead with discipline.">
+<link rel="preload" as="image" href="hero-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -323,7 +324,8 @@ a,button,summary{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.ddmenu,.ddbtn svg,.links a[data-spy]::after{transition:none}}
 
 /* background video hero */
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity .8s ease}
+.hero.has-video .hero-video{opacity:1;transition:none}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity .8s ease;background:var(--night)}
 @media(min-width:901px){.hero-video{left:22%;width:78%}}
 .hero.has-video .hero-video{opacity:1}
 .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(90deg,var(--night) 0%,var(--night) 20%,rgba(18,26,43,.7) 38%,rgba(10,14,24,.25) 70%,rgba(10,14,24,.15) 100%),linear-gradient(0deg,rgba(10,14,24,.7) 0%,transparent 40%)}
@@ -496,6 +498,109 @@ a,button,summary{touch-action:manipulation}
 /* pillars: shorter descriptions on phones */
 .cards .ps{display:none}
 @media(max-width:600px){.cards .pl{display:none}.cards .ps{display:inline}}
+
+/* ===== pillars: 3D flip cards ===== */
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;perspective:1400px}
+.pc{position:relative;min-height:270px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.pc-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--flip,0deg)));transition:transform .95s cubic-bezier(.34,1.56,.64,1)}
+.pc.flipped{--flip:180deg}
+.pc-face{position:absolute;inset:0;border-radius:var(--r);padding:26px 24px;display:flex;flex-direction:column;gap:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.pc-front{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02),0 18px 40px -30px rgba(18,26,43,.35)}
+.pc-front::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(18,26,43,.08),transparent 60%);opacity:0;transition:opacity .3s ease}
+.pc:hover .pc-front::before{opacity:1}
+.pc-back{background:var(--night);color:var(--on-night);transform:rotateY(180deg);border:1px solid var(--night);box-shadow:0 30px 60px -28px rgba(18,26,43,.75)}
+.pc-n{font:500 14px/1 var(--head);color:var(--muted)}
+.pc-back .pc-n{color:var(--on-night-muted)}
+.pc h3{font-size:clamp(24px,2.2vw,30px);font-weight:500}
+.pc-front p{color:var(--muted);font-size:15px}
+.pc-back p{color:var(--on-night);font-size:16px;line-height:1.55;position:relative}
+.pc-ghost{position:absolute;right:-10px;bottom:-22px;font:600 clamp(70px,7vw,96px)/1 var(--head);letter-spacing:-.05em;color:rgba(255,255,255,.06);pointer-events:none;white-space:nowrap}
+.pc-hint{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.pc-hint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s ease}
+.pc:hover .pc-hint svg{transform:rotate(180deg)}
+.pc-hint .hm{display:none}
+.pc:focus-visible .pc-face{outline:2px solid #4f7cff;outline-offset:3px}
+/* entrance: cards spin up into place one after another */
+.pcards.pre .pc{opacity:0;transform:translateY(40px) rotateY(-70deg)}
+.pcards.in .pc{opacity:1;transform:none;transition:opacity .7s ease calc(var(--d)*.12s),transform 1.1s cubic-bezier(.34,1.56,.64,1) calc(var(--d)*.12s)}
+@media(hover:none){.pc-hint .hd{display:none}.pc-hint .hm{display:inline}}
+@media(max-width:900px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .pcards{gap:10px}
+  .pc{min-height:236px}
+  .pc-face{padding:16px 14px 16px;gap:6px}
+  .pc-n{font-size:12.5px}
+  .pc h3{font-size:20px}
+  .pc-front p{font-size:14px;line-height:1.45}
+  .pc-back p{font-size:13.5px;line-height:1.5}
+  .pc-hint{font-size:12px}
+  .pc-ghost{font-size:64px;bottom:-14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pc-in{transition:none}
+  .pcards.pre .pc,.pcards.in .pc{opacity:1;transform:none;transition:none}
+}
+
+/* ===== stats: odometer roll + staggered rise ===== */
+.stats>div{position:relative;overflow:hidden;--i:0}
+.stats dt{white-space:nowrap}
+.stats dd{display:inline-flex;align-items:flex-start;position:relative;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.odo-col{width:.6em;text-align:center}
+.odo-col{display:inline-block;height:1em;overflow:hidden;line-height:1;vertical-align:top}
+.odo-strip{display:flex;flex-direction:column;transform:translateY(0);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.odo-strip span{display:block;height:1em;line-height:1}
+.odo-ch{display:inline-block;line-height:1;opacity:0;transform:translateY(.3em);transition:opacity .4s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.stats.pre>div{opacity:0;transform:translateY(36px) scale(.94)}
+.stats.go>div{opacity:1;transform:none;transition:opacity .6s ease calc(var(--i)*.12s),transform .9s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*.12s)}
+.stats.go .odo-ch{opacity:1;transform:none}
+@media(hover:hover) and (pointer:fine){.stats>div{transition:transform .35s ease,box-shadow .35s ease}.stats.go>div:hover{transform:translateY(-5px);box-shadow:0 22px 44px -26px rgba(18,26,43,.45)}}
+@media(max-width:600px){.stats dt{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.stats.pre>div,.stats.go>div{opacity:1;transform:none;transition:none}.odo-strip,.odo-ch{transition:none}}
+
+/* ===== about photo: curtain reveal + slow zoom, text follows ===== */
+#about .rv-fig{clip-path:inset(0 0 0 0 round var(--r));background:var(--night)}
+#about .rv-fig img{transform-origin:50% 30%}
+#about.rv-pre .rv-fig{clip-path:inset(100% 0 0 0 round var(--r))}
+#about.rv-pre .rv-fig img{transform:scale(1.28)}
+#about.rv-pre .text>*{opacity:0;transform:translateY(28px)}
+#about.rv-go .rv-fig{clip-path:inset(0 0 0 0 round var(--r));transition:clip-path 1.15s cubic-bezier(.77,0,.18,1)}
+#about.rv-go .rv-fig img{transform:scale(1);transition:transform 1.8s cubic-bezier(.16,1,.3,1)}
+#about.rv-go .text>*{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+#about.rv-go .text>*:nth-child(1){transition-delay:.55s}
+#about.rv-go .text>*:nth-child(2){transition-delay:.7s}
+#about.rv-go .text>*:nth-child(3){transition-delay:.85s}
+@media(hover:hover) and (pointer:fine){#about .rv-fig img{transition:transform 1.8s cubic-bezier(.16,1,.3,1)}#about.rv-done .rv-fig:hover img{transform:scale(1.04);transition-duration:.8s}}
+@media(prefers-reduced-motion:reduce){#about.rv-pre .rv-fig,#about.rv-pre .rv-fig img,#about.rv-pre .text>*{clip-path:none;transform:none;opacity:1}}
+
+/* ===== testimonials: photo push-in, word-by-word quotes, coverflow on phones ===== */
+.story{background:var(--night)!important}
+.story .sbg{position:absolute;inset:0;z-index:-2;background:var(--bg) center top/cover no-repeat;transform:scale(1);transition:transform 6s cubic-bezier(.16,1,.3,1)}
+.story blockquote .w{display:inline-block;white-space:pre}
+.stories.anim .story{opacity:0;transform:translateY(40px)}
+.stories.anim .story .sbg{transform:scale(1.22)}
+.stories.anim .story blockquote .w{opacity:0;transform:translateY(.6em);filter:blur(4px)}
+.stories.anim .story .qm,.stories.anim .story figcaption{opacity:0;transform:translateY(14px)}
+.stories.anim .story.in{opacity:1;transform:none;transition:opacity .7s ease calc(var(--si,0)*.14s),transform 1s cubic-bezier(.34,1.56,.64,1) calc(var(--si,0)*.14s)}
+.stories.anim .story.in .sbg{transform:scale(1);transition:transform 2.4s cubic-bezier(.16,1,.3,1) calc(var(--si,0)*.14s)}
+.stories.anim .story.in blockquote .w{opacity:1;transform:none;filter:none;transition:opacity .45s ease,transform .55s cubic-bezier(.16,1,.3,1),filter .45s ease;transition-delay:calc(var(--si,0)*.14s + .35s + var(--w)*28ms)}
+.stories.anim .story.in .qm{opacity:1;transform:none;transition:opacity .5s ease calc(var(--si,0)*.14s + .2s),transform .7s cubic-bezier(.34,1.56,.64,1) calc(var(--si,0)*.14s + .2s)}
+.stories.anim .story.in figcaption{opacity:1;transform:none;transition:opacity .6s ease calc(var(--si,0)*.14s + var(--fc,1.4s)),transform .7s ease calc(var(--si,0)*.14s + var(--fc,1.4s))}
+@media(hover:hover) and (pointer:fine){.stories .story.in:hover .sbg{transform:scale(1.08);transition-duration:4s}.stories .story.in:hover{transform:translateY(-6px)!important;transition:transform .4s ease!important}}
+.sdots{display:none}
+@media(max-width:680px){
+  .stories{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(var(--gut),env(safe-area-inset-left)));padding:6px calc(8% + 4px) 10px;scrollbar-width:none;perspective:1000px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .stories::-webkit-scrollbar{display:none}
+  .story{flex:0 0 84%;scroll-snap-align:center;grid-row:auto;grid-template-rows:none;display:flex;flex-direction:column;min-height:460px;will-change:transform}
+  .story figcaption{margin-top:auto}
+  .stories.anim .story{opacity:1;transform:none}
+  .stories .story.cf{transition:none}
+  .sdots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+  .sdots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:width .25s ease,background-color .25s ease}
+  .sdots span.on{width:22px;border-radius:4px;background:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){
+  .stories.anim .story,.stories.anim .story .sbg,.stories.anim .story blockquote .w,.stories.anim .story .qm,.stories.anim .story figcaption{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -530,7 +635,7 @@ a,button,summary{touch-action:manipulation}
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero has-video">
     <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true">
       <source src="hero.mp4" type="video/mp4">
     </video>
@@ -571,7 +676,7 @@ a,button,summary{touch-action:manipulation}
 
   <section id="about" class="split band">
     <div class="wrap">
-      <figure><img src="chris-smile.jpg" width="431" height="600" alt="Chris Michael Rushing smiling, seated in a black jacket and white t-shirt" loading="lazy"></figure>
+      <figure class="rv-fig"><img src="chris-smile.jpg" width="431" height="600" alt="Chris Michael Rushing smiling, seated in a black jacket and white t-shirt" decoding="async"></figure>
       <div class="text">
         <h2>Chris Michael Rushing</h2>
         <p class="muted">Marine veteran, performance coach, speaker, author and, most importantly, father. Chris came through childhood trauma, poverty, addiction and depression, and has since coached professional athletes, executives and celebrities.</p>
@@ -615,11 +720,31 @@ a,button,summary{touch-action:manipulation}
         </div>
         <a class="link" href="https://calendly.com/chrismrushing/30min">Work through them with Chris</a>
       </div>
-      <div class="cards">
-        <article class="card" tabindex="0"><span class="n">Pillar one</span><h3>Origin</h3><p><span class="pl">Understand where you came from, so your past no longer decides where you’re going.</span><span class="ps">Your past no longer decides your future.</span></p></article>
-        <article class="card" tabindex="0"><span class="n">Pillar two</span><h3>Power</h3><p><span class="pl">Build physical, mental and spiritual strength to stand steady when life tests you.</span><span class="ps">Strength to stand steady when tested.</span></p></article>
-        <article class="card" tabindex="0"><span class="n">Pillar three</span><h3>Lineage</h3><p><span class="pl">Strengthen the relationships that matter and change what gets passed to those you love.</span><span class="ps">Change what you pass on to loved ones.</span></p></article>
-        <article class="card" tabindex="0"><span class="n">Pillar four</span><h3>Legacy</h3><p><span class="pl">Live in a way that leaves something meaningful behind when your name is all that remains.</span><span class="ps">Leave something meaningful behind.</span></p></article>
+      <div class="pcards">
+        <article class="pc" tabindex="0" role="button" aria-pressed="false" aria-label="Origin: Understand where you came from, so your past no longer decides where you’re going." style="--d:0">
+          <div class="pc-in">
+            <div class="pc-face pc-front"><span class="pc-n">Pillar one</span><h3>Origin</h3><p>Your past no longer decides your future.</p><span class="pc-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span class="hd">Hover to reveal</span><span class="hm">Tap to flip</span></span></div>
+            <div class="pc-face pc-back" aria-hidden="true"><span class="pc-ghost">Origin</span><span class="pc-n">Pillar one</span><h3>Origin</h3><p>Understand where you came from, so your past no longer decides where you’re going.</p></div>
+          </div>
+        </article>
+        <article class="pc" tabindex="0" role="button" aria-pressed="false" aria-label="Power: Build physical, mental and spiritual strength to stand steady when life tests you." style="--d:1">
+          <div class="pc-in">
+            <div class="pc-face pc-front"><span class="pc-n">Pillar two</span><h3>Power</h3><p>Strength to stand steady when tested.</p><span class="pc-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span class="hd">Hover to reveal</span><span class="hm">Tap to flip</span></span></div>
+            <div class="pc-face pc-back" aria-hidden="true"><span class="pc-ghost">Power</span><span class="pc-n">Pillar two</span><h3>Power</h3><p>Build physical, mental and spiritual strength to stand steady when life tests you.</p></div>
+          </div>
+        </article>
+        <article class="pc" tabindex="0" role="button" aria-pressed="false" aria-label="Lineage: Strengthen the relationships that matter and change what gets passed to those you love." style="--d:2">
+          <div class="pc-in">
+            <div class="pc-face pc-front"><span class="pc-n">Pillar three</span><h3>Lineage</h3><p>Change what you pass on to loved ones.</p><span class="pc-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span class="hd">Hover to reveal</span><span class="hm">Tap to flip</span></span></div>
+            <div class="pc-face pc-back" aria-hidden="true"><span class="pc-ghost">Lineage</span><span class="pc-n">Pillar three</span><h3>Lineage</h3><p>Strengthen the relationships that matter and change what gets passed to those you love.</p></div>
+          </div>
+        </article>
+        <article class="pc" tabindex="0" role="button" aria-pressed="false" aria-label="Legacy: Live in a way that leaves something meaningful behind when your name is all that remains." style="--d:3">
+          <div class="pc-in">
+            <div class="pc-face pc-front"><span class="pc-n">Pillar four</span><h3>Legacy</h3><p>Leave something meaningful behind.</p><span class="pc-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span class="hd">Hover to reveal</span><span class="hm">Tap to flip</span></span></div>
+            <div class="pc-face pc-back" aria-hidden="true"><span class="pc-ghost">Legacy</span><span class="pc-n">Pillar four</span><h3>Legacy</h3><p>Live in a way that leaves something meaningful behind when your name is all that remains.</p></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -635,21 +760,22 @@ a,button,summary{touch-action:manipulation}
       </div>
       <div class="stories">
         <figure class="story" style="--bg:url(story-1.jpg)">
-          <span class="qm" aria-hidden="true">“</span>
+          <span class="sbg" aria-hidden="true"></span><span class="qm" aria-hidden="true">“</span>
           <blockquote>Chris’s message of transformation resonated deeply with our audience. His authentic approach and practical strategies made a lasting impact.</blockquote>
           <figcaption><strong>Sarah Johnson</strong>Event Director, Global Leadership Summit</figcaption>
         </figure>
         <figure class="story" style="--bg:url(story-2.jpg)">
-          <span class="qm" aria-hidden="true">“</span>
+          <span class="sbg" aria-hidden="true"></span><span class="qm" aria-hidden="true">“</span>
           <blockquote>Working with Chris was exceptional. His professionalism and powerful delivery exceeded all expectations.</blockquote>
           <figcaption><strong>Michael Chen</strong>CEO, Innovation Corp</figcaption>
         </figure>
         <figure class="story" style="--bg:url(story-3.jpg)">
-          <span class="qm" aria-hidden="true">“</span>
+          <span class="sbg" aria-hidden="true"></span><span class="qm" aria-hidden="true">“</span>
           <blockquote>Working with Chris helped me regain my fitness, focus, and discipline. His thoughtful coaching made a lasting difference physically and mentally. I highly recommend him.</blockquote>
           <figcaption><strong>Shawn</strong>Global Head of Debt Capital Markets</figcaption>
         </figure>
       </div>
+      <div class="sdots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
     </div>
   </section>
 
@@ -775,8 +901,10 @@ a,button,summary{touch-action:manipulation}
   const on=()=>hero.classList.add('has-video');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.addEventListener('loadeddata',()=>{v.pause();on()},{once:true})}
   else{v.addEventListener('playing',on,{once:true});v.addEventListener('timeupdate',on,{once:true});if(!v.paused&&v.readyState>2)on()}
-  v.querySelector('source').addEventListener('error',()=>v.remove());
-  v.addEventListener('error',()=>v.remove());
+  const fail=()=>{hero.classList.remove('has-video');v.remove()};
+  v.querySelector('source').addEventListener('error',fail);
+  v.addEventListener('error',fail);
+  if(v.networkState===3)fail();
 }
 </script>
 
@@ -850,6 +978,119 @@ a,button,summary{touch-action:manipulation}
         else if(!e.isIntersecting&&cycling){cycling=false;sec.classList.remove('cycling','tick');clearInterval(timer);show(null)}
       },{threshold:0.4}).observe(sec);
     }
+  }
+}
+</script>
+
+<script>
+{
+  const grid=document.querySelector('.pcards');
+  if(grid){
+    const cards=[...grid.querySelectorAll('.pc')];
+    const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const set=(c,on)=>{c.classList.toggle('flipped',on);c.setAttribute('aria-pressed',on)};
+    cards.forEach(c=>{
+      if(fine){
+        c.addEventListener('mouseenter',()=>set(c,true));
+        c.addEventListener('mouseleave',()=>{set(c,false);c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+        if(!reduce)c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+          c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+          c.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*12).toFixed(2)+'deg')});
+      }else{
+        c.addEventListener('click',()=>set(c,!c.classList.contains('flipped')));
+      }
+      c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(c,!c.classList.contains('flipped'))}});
+    });
+    if(!reduce&&'IntersectionObserver' in window){
+      grid.classList.add('pre');
+      const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){grid.classList.add('in');grid.classList.remove('pre');io.disconnect();
+        setTimeout(()=>cards.forEach(c=>{c.style.transition='none'}),1600)}},{threshold:.25});
+      io.observe(grid);
+    }
+  }
+}
+</script>
+
+<script>
+{
+  const box=document.querySelector('.stats');
+  if(box){
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cells=[...box.children];
+    cells.forEach((c,ci)=>{
+      c.style.setProperty('--i',ci);
+      const dd=c.querySelector('dd'),txt=dd.textContent.trim();
+      dd.setAttribute('aria-label',txt);
+      let dIdx=0;
+      dd.innerHTML=[...txt].map(ch=>{
+        if(/\d/.test(ch)){
+          const n=+ch,loops=2+((dIdx++ + ci)%2);           /* spin through 2-3 full rounds */
+          const seq=[];for(let r=0;r<loops;r++)for(let k=0;k<10;k++)seq.push(k);seq.push(...Array.from({length:n+1},(_,k)=>k));
+          return '<span class="odo-col" aria-hidden="true"><span class="odo-strip" data-steps="'+(seq.length-1)+'" style="transition-delay:'+(ci*.12+dIdx*.08).toFixed(2)+'s">'+seq.map(k=>'<span>'+k+'</span>').join('')+'</span></span>';
+        }
+        return '<span class="odo-ch" aria-hidden="true" style="transition-delay:'+(ci*.12+1.2).toFixed(2)+'s">'+ch+'</span>';
+      }).join('');
+    });
+    const run=()=>{box.classList.add('go');box.classList.remove('pre');
+      box.querySelectorAll('.odo-strip').forEach(st=>{st.style.transform='translateY(-'+st.dataset.steps+'em)'})};
+    if(reduce||!('IntersectionObserver' in window)){box.querySelectorAll('.odo-strip').forEach(st=>{st.style.transition='none'});run();}
+    else{box.classList.add('pre');const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){requestAnimationFrame(run);io.disconnect()}},{threshold:.35});io.observe(box);}
+  }
+}
+</script>
+
+<script>
+{
+  const sec=document.getElementById('about'),img=sec&&sec.querySelector('.rv-fig img');
+  if(sec&&img&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+    sec.classList.add('rv-pre');
+    let seen=false,ready=img.complete&&img.naturalWidth>0;
+    const go=()=>{if(seen&&ready){requestAnimationFrame(()=>{sec.classList.add('rv-go');sec.classList.remove('rv-pre');setTimeout(()=>sec.classList.add('rv-done'),1900)})}};
+    if(!ready){img.addEventListener('load',()=>{ready=true;go()},{once:true});img.addEventListener('error',()=>{ready=true;go()},{once:true})}
+    const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){seen=true;io.disconnect();go()}},{threshold:.2});
+    io.observe(sec);
+  }
+}
+</script>
+
+<script>
+{
+  const row=document.querySelector('.stories');
+  if(row){
+    const cards=[...row.querySelectorAll('.story')],dots=[...document.querySelectorAll('.sdots span')];
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const phone=matchMedia('(max-width:680px)');
+    cards.forEach((c,ci)=>{
+      const q=c.querySelector('blockquote');const words=q.textContent.trim().split(/\s+/);
+      q.setAttribute('aria-label',q.textContent.trim());
+      q.innerHTML=words.map((w,i)=>'<span class="w" aria-hidden="true" style="--w:'+i+'">'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+(i<words.length-1?' ':'')+'</span>').join('');
+      c.style.setProperty('--fc',(0.45+words.length*0.028).toFixed(2)+'s');
+    });
+    if(!reduce&&'IntersectionObserver' in window){
+      row.classList.add('anim');
+      if(phone.matches){
+        /* phones: reveal each card as it reaches the centre of the carousel */
+        const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){e.target.style.setProperty('--si',0);e.target.classList.add('in')}}),{root:row,threshold:[.6]});
+        new IntersectionObserver(([e])=>{if(e.isIntersecting){cards.forEach(c=>io.observe(c))}},{threshold:.3}).observe(row);
+      }else{
+        const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){cards.forEach((c,i)=>{c.style.setProperty('--si',i);c.classList.add('in')});io.disconnect()}},{threshold:.25});
+        io.observe(row);
+      }
+    }else cards.forEach(c=>c.classList.add('in'));
+    /* phones: coverflow — side cards shrink, tilt and dim */
+    const flow=()=>{
+      if(!phone.matches){cards.forEach(c=>{c.style.transform='';c.style.opacity='';c.classList.remove('cf')});return}
+      const mid=row.scrollLeft+row.clientWidth/2;let best=0,bd=1e9;
+      cards.forEach((c,i)=>{const cc=c.offsetLeft+c.offsetWidth/2;const d=(cc-mid)/c.offsetWidth;const a=Math.min(Math.abs(d),1);
+        if(Math.abs(d)<bd){bd=Math.abs(d);best=i}
+        if(!reduce&&c.classList.contains('in')||!reduce&&!row.classList.contains('anim')){c.classList.add('cf');c.style.transform='scale('+(1-a*.1).toFixed(3)+') rotateY('+(-d*14).toFixed(1)+'deg)';c.style.opacity=(1-a*.45).toFixed(2)}
+        else if(!reduce){c.classList.add('cf');c.style.transform='scale('+(1-a*.1).toFixed(3)+') rotateY('+(-d*14).toFixed(1)+'deg)'}
+      });
+      dots.forEach((d,i)=>d.classList.toggle('on',i===best));
+    };
+    row.addEventListener('scroll',()=>requestAnimationFrame(flow),{passive:true});
+    addEventListener('resize',flow);setTimeout(flow,50);
   }
 }
 </script>
