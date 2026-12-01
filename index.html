@@ -1151,20 +1151,20 @@ a,button,summary{touch-action:manipulation}
     };
     const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
     items.forEach(li=>{
-      if(fine)li.addEventListener('mouseenter',()=>show(li.dataset.v));
+      if(fine)li.addEventListener('mouseenter',()=>{show(li.dataset.v);if(cycling){clearInterval(timer);sec.classList.remove('tick');idx=items.indexOf(li)}});
       li.addEventListener('pointerdown',()=>{li._ptr=Date.now()});
       li.addEventListener('focus',()=>{if(Date.now()-(li._ptr||0)>600)show(li.dataset.v)});
       li.addEventListener('click',()=>{if(fine)show(li.dataset.v);else{show(li.dataset.v);if(cycling)restart(items.indexOf(li))}});
     });
-    if(fine)sec.querySelector('.tools').addEventListener('mouseleave',()=>show(null));
-    sec.querySelector('.tools').addEventListener('focusout',e=>{if(!sec.querySelector('.tools').contains(e.relatedTarget))show(null)});
-    /* touch screens: auto-cycle through the four tools while the section is on screen */
+    if(fine)sec.querySelector('.tools').addEventListener('mouseleave',()=>{if(cycling)restart(idx);else show(null)});
+    sec.querySelector('.tools').addEventListener('focusout',e=>{if(!sec.querySelector('.tools').contains(e.relatedTarget)&&!cycling)show(null)});
+    /* auto-start and cycle through the four tools while the section is on screen (hover or tap switches) */
     var cycling=false,timer=null,idx=0;const STEP=4500;
     function restart(i){clearInterval(timer);idx=i;sec.classList.remove('tick');void sec.offsetWidth;sec.classList.add('tick');
       const nxt=vids[items[(idx+1)%items.length].dataset.v];if(nxt&&nxt.preload==='none'){nxt.preload='auto';nxt.load()}
       timer=setInterval(()=>{idx=(idx+1)%items.length;show(items[idx].dataset.v);sec.classList.remove('tick');void sec.offsetWidth;sec.classList.add('tick');
         const n2=vids[items[(idx+1)%items.length].dataset.v];if(n2&&n2.preload==='none'){n2.preload='auto';n2.load()}},STEP)}
-    if(!fine&&!reduce&&'IntersectionObserver' in window){
+    if(!reduce&&'IntersectionObserver' in window){
       new IntersectionObserver(([e])=>{
         if(e.isIntersecting&&!cycling){cycling=true;sec.classList.add('cycling');show(items[idx].dataset.v);restart(idx)}
         else if(!e.isIntersecting&&cycling){cycling=false;sec.classList.remove('cycling','tick');clearInterval(timer);show(null)}
