@@ -492,6 +492,10 @@ a,button,summary{touch-action:manipulation}
 .tools-sec.cycling .tools li.active::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--on-night);transform-origin:left;transform:scaleX(0)}
 .tools-sec.cycling.tick .tools li.active::after{animation:toolprog 4.5s linear forwards}
 @keyframes toolprog{to{transform:scaleX(1)}}
+
+/* pillars: shorter descriptions on phones */
+.cards .ps{display:none}
+@media(max-width:600px){.cards .pl{display:none}.cards .ps{display:inline}}
 </style>
 </head>
 <body>
@@ -612,10 +616,10 @@ a,button,summary{touch-action:manipulation}
         <a class="link" href="https://calendly.com/chrismrushing/30min">Work through them with Chris</a>
       </div>
       <div class="cards">
-        <article class="card" tabindex="0"><span class="n">Pillar one</span><h3>Origin</h3><p>Understand where you came from, so your past no longer decides where you’re going.</p></article>
-        <article class="card" tabindex="0"><span class="n">Pillar two</span><h3>Power</h3><p>Build physical, mental and spiritual strength to stand steady when life tests you.</p></article>
-        <article class="card" tabindex="0"><span class="n">Pillar three</span><h3>Lineage</h3><p>Strengthen the relationships that matter and change what gets passed to those you love.</p></article>
-        <article class="card" tabindex="0"><span class="n">Pillar four</span><h3>Legacy</h3><p>Live in a way that leaves something meaningful behind when your name is all that remains.</p></article>
+        <article class="card" tabindex="0"><span class="n">Pillar one</span><h3>Origin</h3><p><span class="pl">Understand where you came from, so your past no longer decides where you’re going.</span><span class="ps">Your past no longer decides your future.</span></p></article>
+        <article class="card" tabindex="0"><span class="n">Pillar two</span><h3>Power</h3><p><span class="pl">Build physical, mental and spiritual strength to stand steady when life tests you.</span><span class="ps">Strength to stand steady when tested.</span></p></article>
+        <article class="card" tabindex="0"><span class="n">Pillar three</span><h3>Lineage</h3><p><span class="pl">Strengthen the relationships that matter and change what gets passed to those you love.</span><span class="ps">Change what you pass on to loved ones.</span></p></article>
+        <article class="card" tabindex="0"><span class="n">Pillar four</span><h3>Legacy</h3><p><span class="pl">Live in a way that leaves something meaningful behind when your name is all that remains.</span><span class="ps">Leave something meaningful behind.</span></p></article>
       </div>
     </div>
   </section>
