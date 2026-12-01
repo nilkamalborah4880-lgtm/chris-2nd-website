@@ -441,6 +441,57 @@ a,button,summary{touch-action:manipulation}
   .hero.has-video .hero-shade{background:linear-gradient(180deg,rgba(10,14,24,.2) 0%,rgba(10,14,24,.1) 35%,rgba(10,14,24,.55) 55%,rgba(10,14,24,.88) 78%,rgba(10,14,24,.94) 100%)}
 }
 @media(max-width:380px){.hero-copy h1{font-size:31px}.hero-copy .body{font-size:15px}}
+
+/* phone: tools and pillars as 2 x 2 grids */
+@media(max-width:600px){
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tools li{display:grid;grid-template-columns:none;align-content:start;align-items:start;gap:12px;padding:16px 14px 18px}
+  .tools .tico{width:42px;height:42px;border-radius:12px}
+  .tools .tico svg{width:22px;height:22px}
+  .tools h3{font-size:19px}
+  .tools p{font-size:13.5px;line-height:1.45;margin-top:4px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cards .card{padding:16px 14px 18px;gap:6px}
+  .cards .card .n{font-size:12.5px}
+  .cards .card h3{font-size:19px}
+  .cards .card p{font-size:13.5px;line-height:1.45}
+}
+@media(max-width:340px){.tools,.cards{grid-template-columns:minmax(0,1fr)}}
+
+/* phone: offers as a swipeable row */
+.odots{display:none}
+@media(max-width:680px){
+  .offers{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin-inline:calc(-1*max(var(--gut),env(safe-area-inset-left)));padding:4px max(var(--gut),env(safe-area-inset-left)) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .offers::-webkit-scrollbar{display:none}
+  .offer{flex:0 0 84%;scroll-snap-align:start;grid-row:auto;grid-template-rows:none;display:flex;flex-direction:column;gap:12px;padding:22px 18px}
+  .offer .ohead{flex-direction:row;align-items:center;margin-bottom:4px}
+  .offer h3{font-size:21px}
+  .offer ul{margin-top:2px}
+  .offer .obtn{margin-top:auto}
+  .odots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .odots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:width .25s ease,background-color .25s ease}
+  .odots span.on{width:22px;border-radius:4px;background:var(--ink)}
+}
+
+/* tools section: hover a tool to play its video behind the whole section */
+.tools-sec{position:relative;overflow:hidden;isolation:isolate}
+.tools-sec>.wrap{position:relative;z-index:2}
+.tools-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.tools-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.tools-bg video.on{opacity:1}
+.tools-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,34,.72),rgba(14,20,34,.6) 50%,rgba(14,20,34,.8));opacity:0;transition:opacity .6s ease}
+.tools-sec.playing .tools-shade{opacity:1}
+.tools-sec .tools li{cursor:pointer;backdrop-filter:blur(0);transition:transform .3s ease,background-color .3s ease,border-color .3s ease,backdrop-filter .3s ease}
+.tools-sec.playing .tools li{background:rgba(18,26,43,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tools-sec.playing .tools li.active{background:rgba(244,242,238,.14);border-color:rgba(244,242,238,.7)}
+.tools li:focus-visible{outline:2px solid #4f7cff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.tools-bg video,.tools-shade{transition:none}}
+
+/* auto-cycle progress line on the active card (touch screens) */
+.tools li{position:relative;overflow:hidden}
+.tools-sec.cycling .tools li.active::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--on-night);transform-origin:left;transform:scaleX(0)}
+.tools-sec.cycling.tick .tools li.active::after{animation:toolprog 4.5s linear forwards}
+@keyframes toolprog{to{transform:scaleX(1)}}
 </style>
 </head>
 <body>
@@ -526,6 +577,13 @@ a,button,summary{touch-action:manipulation}
   </section>
 
   <section id="method" class="band dark tools-sec">
+    <div class="tools-bg" aria-hidden="true">
+      <video data-k="strength" muted loop playsinline preload="none"><source src="strength.mp4" type="video/mp4"></video>
+      <video data-k="breathwork" muted loop playsinline preload="none"><source src="breathwork.mp4" type="video/mp4"></video>
+      <video data-k="mobility" muted loop playsinline preload="none"><source src="mobility.mp4" type="video/mp4"></video>
+      <video data-k="nutrition" muted loop playsinline preload="none"><source src="nutrition.mp4" type="video/mp4"></video>
+      <div class="tools-shade"></div>
+    </div>
     <div class="wrap">
       <div class="headrow">
         <div class="text">
@@ -535,10 +593,10 @@ a,button,summary{touch-action:manipulation}
         <p class="muted" style="max-width:44ch">Move better, get stronger, stay composed.</p>
       </div>
       <ul class="tools">
-          <li><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="3.5" height="8" rx="1"/><rect x="17" y="8" width="3.5" height="8" rx="1"/><path d="M7 12h10M1.8 10.5v3M22.2 10.5v3"/></svg></span><div><h3>Strength</h3><p>Train to be capable when life asks something of you.</p></div></li>
-          <li><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span><div><h3>Breathwork</h3><p>Use the breath to stay calm and clear under pressure.</p></div></li>
-          <li><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M5 9l7 2 7-2M12 11v4l-4 6M12 15l4 6"/></svg></span><div><h3>Mobility</h3><p>Move freely and keep your body working for you.</p></div></li>
-          <li><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7"/></svg></span><div><h3>Nutrition</h3><p>Fuel for energy, focus and recovery.</p></div></li>
+          <li data-v="strength" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="3.5" height="8" rx="1"/><rect x="17" y="8" width="3.5" height="8" rx="1"/><path d="M7 12h10M1.8 10.5v3M22.2 10.5v3"/></svg></span><div><h3>Strength</h3><p>Train to be capable when life asks something of you.</p></div></li>
+          <li data-v="breathwork" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span><div><h3>Breathwork</h3><p>Use the breath to stay calm and clear under pressure.</p></div></li>
+          <li data-v="mobility" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M5 9l7 2 7-2M12 11v4l-4 6M12 15l4 6"/></svg></span><div><h3>Mobility</h3><p>Move freely and keep your body working for you.</p></div></li>
+          <li data-v="nutrition" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7"/></svg></span><div><h3>Nutrition</h3><p>Fuel for energy, focus and recovery.</p></div></li>
       </ul>
       <div class="actions" style="margin-top:clamp(32px,4vw,48px)"><a class="btn btn-solid" href="https://calendly.com/chrismrushing/30min">Start coaching <span aria-hidden="true">→</span></a></div>
     </div>
@@ -657,6 +715,7 @@ a,button,summary{touch-action:manipulation}
           <a class="obtn" href="https://calendly.com/chrismrushing/30min">Enquire <span aria-hidden="true">→</span></a>
         </article>
       </div>
+      <div class="odots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
     </div>
   </section>
 </main>
@@ -734,6 +793,60 @@ a,button,summary{touch-action:manipulation}
   if(bar&&hero&&'IntersectionObserver' in window){
     new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting),{threshold:0.05}).observe(hero);
   } else if(bar) bar.classList.add('show');
+}
+</script>
+
+<script>
+{
+  const row=document.querySelector('.offers'),dots=[...document.querySelectorAll('.odots span')];
+  if(row&&dots.length){
+    const upd=()=>{const cards=[...row.children];let best=0,min=1e9;const x=row.scrollLeft;
+      cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-row.offsetLeft-x-parseFloat(getComputedStyle(row).paddingLeft));if(d<min){min=d;best=i}});
+      dots.forEach((d,i)=>d.classList.toggle('on',i===best))};
+    row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  }
+}
+</script>
+
+<script>
+{
+  const sec=document.querySelector('.tools-sec');
+  if(sec){
+    const vids={};sec.querySelectorAll('.tools-bg video').forEach(v=>vids[v.dataset.k]=v);
+    const items=[...sec.querySelectorAll('.tools li[data-v]')];
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur=null;
+    const show=k=>{
+      if(cur===k)return;cur=k;
+      items.forEach(li=>li.classList.toggle('active',li.dataset.v===k));
+      Object.entries(vids).forEach(([n,v])=>{
+        if(n===k){if(v.preload==='none'){v.preload='auto';v.load()}v.classList.add('on');if(!reduce){const p=v.play();p&&p.catch(()=>{})}}
+        else{v.classList.remove('on');setTimeout(()=>{if(cur!==n)v.pause()},600)}
+      });
+      sec.classList.toggle('playing',!!k);
+    };
+    const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+    items.forEach(li=>{
+      if(fine)li.addEventListener('mouseenter',()=>show(li.dataset.v));
+      li.addEventListener('pointerdown',()=>{li._ptr=Date.now()});
+      li.addEventListener('focus',()=>{if(Date.now()-(li._ptr||0)>600)show(li.dataset.v)});
+      li.addEventListener('click',()=>{if(fine)show(li.dataset.v);else{show(li.dataset.v);if(cycling)restart(items.indexOf(li))}});
+    });
+    if(fine)sec.querySelector('.tools').addEventListener('mouseleave',()=>show(null));
+    sec.querySelector('.tools').addEventListener('focusout',e=>{if(!sec.querySelector('.tools').contains(e.relatedTarget))show(null)});
+    /* touch screens: auto-cycle through the four tools while the section is on screen */
+    var cycling=false,timer=null,idx=0;const STEP=4500;
+    function restart(i){clearInterval(timer);idx=i;sec.classList.remove('tick');void sec.offsetWidth;sec.classList.add('tick');
+      const nxt=vids[items[(idx+1)%items.length].dataset.v];if(nxt&&nxt.preload==='none'){nxt.preload='auto';nxt.load()}
+      timer=setInterval(()=>{idx=(idx+1)%items.length;show(items[idx].dataset.v);sec.classList.remove('tick');void sec.offsetWidth;sec.classList.add('tick');
+        const n2=vids[items[(idx+1)%items.length].dataset.v];if(n2&&n2.preload==='none'){n2.preload='auto';n2.load()}},STEP)}
+    if(!fine&&!reduce&&'IntersectionObserver' in window){
+      new IntersectionObserver(([e])=>{
+        if(e.isIntersecting&&!cycling){cycling=true;sec.classList.add('cycling');show(items[idx].dataset.v);restart(idx)}
+        else if(!e.isIntersecting&&cycling){cycling=false;sec.classList.remove('cycling','tick');clearInterval(timer);show(null)}
+      },{threshold:0.4}).observe(sec);
+    }
+  }
 }
 </script>
 </body>
