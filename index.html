@@ -57,7 +57,7 @@ p{margin:0}
 .dark .btn:hover,.hero .btn:hover{background:var(--on-night);color:var(--night);border-color:var(--on-night)}
 .btn-solid{background:var(--on-night);color:var(--night);border-color:var(--on-night)}
 .btn-solid:hover{background:transparent;color:var(--on-night)}
-.link{display:inline-flex;align-items:center;min-height:46px;font-weight:500;font-size:15px;text-decoration:none}
+.link{display:inline-flex;align-items:center;gap:6px;min-height:46px;font-weight:500;font-size:15px;text-decoration:none}
 .link:hover{text-decoration:underline;text-underline-offset:4px}
 .btn:active{transform:translateY(1px)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #4f7cff;outline-offset:3px;transition:none}
@@ -321,6 +321,81 @@ a,button,summary{touch-action:manipulation}
 .msocial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding-bottom:8px;border-bottom:1px solid var(--night-line)}
 .menu .msocial a{border-bottom:0;font-size:16px;padding:12px 14px}
 @media(prefers-reduced-motion:reduce){.ddmenu,.ddbtn svg,.links a[data-spy]::after{transition:none}}
+
+/* background video hero */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity .8s ease}
+@media(min-width:901px){.hero-video{left:22%;width:78%}}
+.hero.has-video .hero-video{opacity:1}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(90deg,var(--night) 0%,var(--night) 20%,rgba(18,26,43,.7) 38%,rgba(10,14,24,.25) 70%,rgba(10,14,24,.15) 100%),linear-gradient(0deg,rgba(10,14,24,.7) 0%,transparent 40%)}
+.hero.has-video .hero-shade{opacity:1}
+.hero.has-video .hero-pic{display:none}
+.hero .wrap{z-index:2}
+.hero.has-video{min-height:min(100svh,900px)}
+@media(max-width:600px){
+  .hero.has-video{display:flex;align-items:flex-end;min-height:100svh;padding-top:0}
+  .hero.has-video .hero-shade{background:linear-gradient(0deg,rgba(10,14,24,.92) 0%,rgba(10,14,24,.55) 55%,rgba(10,14,24,.25) 100%)}
+  .hero.has-video .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.hero-video{transition:none}}
+
+/* photo testimonial cards */
+.story{position:relative;overflow:hidden;isolation:isolate;min-height:440px;padding-top:150px!important;background:var(--night) var(--bg) center top/cover no-repeat;color:var(--on-night);border:0}
+.story::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,14,24,.05) 0%,rgba(10,14,24,.55) 35%,rgba(10,14,24,.9) 65%,rgba(10,14,24,.96) 100%)}
+.story .qm{color:var(--on-night-muted)}
+.story blockquote{color:var(--on-night);text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.story figcaption{border-top-color:rgba(255,255,255,.18);color:var(--on-night-muted)}
+.story figcaption strong{color:var(--on-night)}
+@media(hover:hover) and (pointer:fine){.story{transition:transform .3s ease}.story:hover{transform:translateY(-4px)}}
+@media(max-width:620px){.story{min-height:360px}}
+
+.marquee-light{margin:0;color:var(--ink);border-color:var(--line);background:var(--paper)}
+
+/* podcast appearances */
+.pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pod{display:grid;gap:18px;align-content:start}
+.pod-media{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid var(--night-line);border-radius:var(--r);overflow:hidden;cursor:pointer;background:radial-gradient(120% 90% at 30% 20%,#2a3753 0%,var(--night-2) 55%,var(--night) 100%)}
+.pod-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease,opacity .3s ease;opacity:.9}
+.pod-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pod-play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;display:grid;place-items:center;background:rgba(244,242,238,.92);box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .25s ease}
+.pod-play svg{width:28px;height:28px;fill:var(--night);margin-left:4px}
+.pod-text{display:grid;gap:6px}
+.pod-text h3{font-size:clamp(20px,1.8vw,24px);font-weight:500}
+.pod-text p{color:var(--on-night-muted);font-size:15px}
+.pod-text .link{justify-self:start;color:var(--on-night)}
+#podcasts .headrow .link{color:var(--on-night)}
+@media(hover:hover) and (pointer:fine){.pod-media:hover img{transform:scale(1.04);opacity:1}.pod-media:hover .pod-play{transform:scale(1.08)}}
+@media(max-width:900px){.pods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pods{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pod-media img,.pod-play{transition:none}}
+
+/* ===== phone layout modelled on the reference (iPhone 17 / 17 Pro / 18 Pro: 402px, Pro Max: 440px) ===== */
+.burger{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media(max-width:820px){
+  .menu summary{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;background:#e9e4dc;color:var(--ink)}
+  .menu[open] summary{background:#fff}
+  .menu nav{background:#fff;border:0;border-radius:24px;padding:22px 26px 26px;top:calc(82px + env(safe-area-inset-top));box-shadow:0 30px 70px -20px rgba(0,0,0,.55)}
+  .menu nav a{color:var(--ink);font:500 30px/1.15 var(--head);letter-spacing:-.02em;padding:9px 0;border:0}
+  .menu nav a:hover{background:none;opacity:.7}
+  .menu .mgroup{color:var(--muted);padding:14px 0 4px;font-size:14px}
+  .menu .msocial{border:0;gap:0 18px;padding:0 0 6px}
+  .menu .msocial a{font:400 18px/1.2 var(--body);letter-spacing:0;padding:8px 0;color:var(--ink)}
+  .menu nav>a:last-child{margin-top:14px;background:var(--night);color:var(--on-night);border-radius:999px;text-align:center;font:600 17px/1 var(--body);letter-spacing:0;padding:16px}
+  .bar{min-height:64px;padding:8px 10px 8px 10px;background:rgba(40,40,40,.55)}
+}
+@media(max-width:600px){
+  .hero.has-video{display:flex;align-items:flex-end;min-height:100svh;padding-top:0}
+  .hero.has-video .hero-video{inset:0;left:0;width:100%;height:100%}
+  .hero.has-video .hero-shade{background:linear-gradient(180deg,rgba(10,14,24,.2) 0%,rgba(10,14,24,.15) 35%,rgba(10,14,24,.55) 62%,rgba(10,14,24,.82) 100%)}
+  .hero.has-video .wrap{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+  .hero-copy h1{font-size:clamp(44px,12vw,54px);line-height:1.02;letter-spacing:-.035em}
+  .hero-copy .body{font-size:19px;line-height:1.55;color:#fff;opacity:1;margin-top:22px}
+  .hero-copy .actions{margin-top:26px;gap:12px 22px}
+  .hbtn{min-height:52px;padding:12px 24px;font-size:18px}
+  .hlink{font-size:18px}
+  .mbook{transform:translateY(110%);transition:transform .3s ease}
+  .mbook.show{transform:none}
+  body{padding-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -331,8 +406,8 @@ a,button,summary{touch-action:manipulation}
     <nav class="links" aria-label="Main">
       <a href="#top" data-spy="top">Home</a>
       <a href="#about" data-spy="about">About</a>
-      <a href="#speaking" data-spy="work">Speaking</a>
       <a href="#results" data-spy="results">Results</a>
+      <a href="#speaking" data-spy="work">Speaking</a>
       <div class="dd">
         <button type="button" class="ddbtn" aria-expanded="false" aria-controls="dd-content">Content <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
         <div class="ddmenu" id="dd-content"><a href="https://www.instagram.com/rushfitnessnyc/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@chris.michael.rushing" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@chrismichaelrushing5434" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/chris-michael-rushing/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.amazon.com/dp/B0GG5ZZ3CH" target="_blank" rel="noopener">My Book</a></div>
@@ -340,12 +415,12 @@ a,button,summary{touch-action:manipulation}
       <a class="cta" href="https://calendly.com/chrismrushing/30min">Book a call</a>
     </nav>
     <details class="menu">
-      <summary>Menu</summary>
+      <summary aria-label="Menu"><svg class="burger" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></summary>
       <nav aria-label="Mobile">
         <a href="#top">Home</a>
         <a href="#about">About</a>
-        <a href="#speaking">Speaking</a>
         <a href="#results">Results</a>
+        <a href="#speaking">Speaking</a>
         <span class="mgroup">Content</span>
         <div class="msocial"><a href="https://www.instagram.com/rushfitnessnyc/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@chris.michael.rushing" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@chrismichaelrushing5434" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/chris-michael-rushing/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.amazon.com/dp/B0GG5ZZ3CH" target="_blank" rel="noopener">My Book</a></div>
         <a href="https://calendly.com/chrismrushing/30min">Book a call</a>
@@ -356,6 +431,10 @@ a,button,summary{touch-action:manipulation}
 
 <main id="top">
   <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true">
+      <source src="hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade" aria-hidden="true"></div>
     <figure class="hero-pic"><img src="chris-seated.jpg" width="649" height="937" alt="Chris Michael Rushing seated against a navy wall, hands steepled"></figure>
     <div class="wrap">
       <div class="hero-copy">
@@ -385,15 +464,18 @@ a,button,summary{touch-action:manipulation}
     </div>
   </section>
 
-  <section id="about" class="split band" style="padding-top:0">
+  <div class="marquee marquee-light" aria-hidden="true">
+    <div class="track"><span>One life. You must decide.</span><span>One life. You must decide.</span><span>One life. You must decide.</span><span>One life. You must decide.</span></div>
+  </div>
+
+
+  <section id="about" class="split band">
     <div class="wrap">
       <figure><img src="chris-smile.jpg" width="431" height="600" alt="Chris Michael Rushing smiling, seated in a black jacket and white t-shirt" loading="lazy"></figure>
       <div class="text">
-        <span class="tag">The founder</span>
-        <h2>Led by Chris Michael Rushing</h2>
+        <h2>Chris Michael Rushing</h2>
         <p class="muted">Marine veteran, performance coach, speaker, author and, most importantly, father. Chris came through childhood trauma, poverty, addiction and depression, and has since coached professional athletes, executives and celebrities.</p>
         <p class="muted">He teaches people to reclaim their power through movement, discipline and radical self-awareness.</p>
-        <div class="actions"><a class="btn" href="#method">His method</a></div>
       </div>
     </div>
   </section>
@@ -405,7 +487,7 @@ a,button,summary{touch-action:manipulation}
           <span class="tag">How he trains</span>
           <h2>Four tools. One standard.</h2>
         </div>
-        <p class="muted" style="max-width:44ch">Chris combines all four so clients move better, get stronger and stay composed, then carry those habits into how they work and lead.</p>
+        <p class="muted" style="max-width:44ch">Move better, get stronger, stay composed.</p>
       </div>
       <ul class="tools">
           <li><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="3.5" height="8" rx="1"/><rect x="17" y="8" width="3.5" height="8" rx="1"/><path d="M7 12h10M1.8 10.5v3M22.2 10.5v3"/></svg></span><div><h3>Strength</h3><p>Train to be capable when life asks something of you.</p></div></li>
@@ -435,7 +517,71 @@ a,button,summary{touch-action:manipulation}
     </div>
   </section>
 
-  <section id="work" class="band" style="padding-top:0">
+
+  <section id="results" class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="headrow">
+        <div class="text">
+          <span class="tag">Client stories</span>
+          <h2>Real people. Real results.</h2>
+        </div>
+      </div>
+      <div class="stories">
+        <figure class="story" style="--bg:url(story-1.jpg)">
+          <span class="qm" aria-hidden="true">“</span>
+          <blockquote>Chris’s message of transformation resonated deeply with our audience. His authentic approach and practical strategies made a lasting impact.</blockquote>
+          <figcaption><strong>Sarah Johnson</strong>Event Director, Global Leadership Summit</figcaption>
+        </figure>
+        <figure class="story" style="--bg:url(story-2.jpg)">
+          <span class="qm" aria-hidden="true">“</span>
+          <blockquote>Working with Chris was exceptional. His professionalism and powerful delivery exceeded all expectations.</blockquote>
+          <figcaption><strong>Michael Chen</strong>CEO, Innovation Corp</figcaption>
+        </figure>
+        <figure class="story" style="--bg:url(story-3.jpg)">
+          <span class="qm" aria-hidden="true">“</span>
+          <blockquote>Working with Chris helped me regain my fitness, focus, and discipline. His thoughtful coaching made a lasting difference physically and mentally. I highly recommend him.</blockquote>
+          <figcaption><strong>Shawn</strong>Global Head of Debt Capital Markets</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="podcasts" class="band dark">
+    <div class="wrap">
+      <div class="headrow">
+        <div class="text">
+          <span class="tag">Listen in</span>
+          <h2>Podcast appearances</h2>
+        </div>
+        <a class="link" href="https://www.youtube.com/@chrismichaelrushing5434" target="_blank" rel="noopener">More on YouTube <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pods">
+        <article class="pod">
+          <button class="pod-media" type="button" data-id="4BERsv9EQa8" aria-label="Play: Real with Omar Ep. 92: Chris Rushing">
+            <img src="https://i.ytimg.com/vi/4BERsv9EQa8/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+            <span class="pod-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </button>
+          <div class="pod-text"><h3>Real with Omar Ep. 92: Chris Rushing</h3></div>
+        </article>
+        <article class="pod">
+          <button class="pod-media" type="button" data-id="uF4CQYOkQXU" aria-label="Play: Chris Michael Rushing, October 27, 2025">
+            <img src="https://i.ytimg.com/vi/uF4CQYOkQXU/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+            <span class="pod-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </button>
+          <div class="pod-text"><h3>Chris Michael Rushing, October 27, 2025</h3></div>
+        </article>
+        <article class="pod">
+          <button class="pod-media" type="button" data-id="uCdsWeARskA" aria-label="Play: Chris Rushing: How Chasing Purpose Trumps Profit">
+            <img src="https://i.ytimg.com/vi/uCdsWeARskA/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+            <span class="pod-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </button>
+          <div class="pod-text"><h3>Chris Rushing: How Chasing Purpose Trumps Profit</h3></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="band">
     <div class="wrap">
       <div class="headrow">
         <div class="text">
@@ -465,34 +611,6 @@ a,button,summary{touch-action:manipulation}
           <ul><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Leadership training</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Team building</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Puerto Rico retreats</li></ul>
           <a class="obtn" href="https://calendly.com/chrismrushing/30min">Enquire <span aria-hidden="true">→</span></a>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="results" class="band">
-    <div class="wrap">
-      <div class="headrow">
-        <div class="text">
-          <span class="tag">Client stories</span>
-          <h2>Real people. Real results.</h2>
-        </div>
-      </div>
-      <div class="stories">
-        <figure class="story">
-          <span class="qm" aria-hidden="true">“</span>
-          <blockquote>Chris’s message of transformation resonated deeply with our audience. His authentic approach and practical strategies made a lasting impact.</blockquote>
-          <figcaption><strong>Sarah Johnson</strong>Event Director, Global Leadership Summit</figcaption>
-        </figure>
-        <figure class="story">
-          <span class="qm" aria-hidden="true">“</span>
-          <blockquote>Working with Chris was exceptional. His professionalism and powerful delivery exceeded all expectations.</blockquote>
-          <figcaption><strong>Michael Chen</strong>CEO, Innovation Corp</figcaption>
-        </figure>
-        <figure class="story">
-          <span class="qm" aria-hidden="true">“</span>
-          <blockquote>Working with Chris helped me regain my fitness, focus, and discipline. His thoughtful coaching made a lasting difference physically and mentally. I highly recommend him.</blockquote>
-          <figcaption><strong>Shawn</strong>Global Head of Debt Capital Markets</figcaption>
-        </figure>
       </div>
     </div>
   </section>
@@ -533,13 +651,44 @@ a,button,summary{touch-action:manipulation}
   document.addEventListener('click',e=>{if(!dd.contains(e.target))setDD(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){setDD(false);btn.focus()}});
   const links=[...document.querySelectorAll('.links a[data-spy]')];
-  const ids=['top','about','work','results'];
+  const ids=['top','about','results','work'];
   const secs=ids.map(id=>id==='top'?document.querySelector('.hero'):document.getElementById(id)).filter(Boolean);
   const mark=()=>{let cur='top';const y=innerHeight*.35;
     for(const sct of secs){const r=sct.getBoundingClientRect();if(r.top<=y)cur=sct===secs[0]?'top':sct.id}
     const about=document.getElementById('about'),res=document.getElementById('results'),work=document.getElementById('work');
     links.forEach(a=>a.classList.toggle('on',a.dataset.spy===cur))};
   addEventListener('scroll',mark,{passive:true});mark();
+}
+</script>
+
+<script>
+{
+  const hero=document.querySelector('.hero'),v=hero.querySelector('.hero-video');
+  const on=()=>hero.classList.add('has-video');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.addEventListener('loadeddata',()=>{v.pause();on()},{once:true})}
+  else{v.addEventListener('playing',on,{once:true});v.addEventListener('timeupdate',on,{once:true});if(!v.paused&&v.readyState>2)on()}
+  v.querySelector('source').addEventListener('error',()=>v.remove());
+  v.addEventListener('error',()=>v.remove());
+}
+</script>
+
+<script>
+{
+  document.querySelectorAll('.pod-media').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.id;const f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+    f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    b.replaceChildren(f);b.style.cursor='default';
+  },{once:true}));
+}
+</script>
+
+<script>
+{
+  const bar=document.querySelector('.mbook'),hero=document.querySelector('.hero');
+  if(bar&&hero&&'IntersectionObserver' in window){
+    new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting),{threshold:0.05}).observe(hero);
+  } else if(bar) bar.classList.add('show');
 }
 </script>
 </body>
