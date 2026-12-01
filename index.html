@@ -396,6 +396,24 @@ a,button,summary{touch-action:manipulation}
   .mbook.show{transform:none}
   body{padding-bottom:0}
 }
+
+/* phone: hero buttons as two equal full-width pills */
+@media(max-width:600px){
+  .hero-copy .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:28px}
+  .hero-copy .actions .hbtn,.hero-copy .actions .hlink{width:100%;min-height:54px;padding:0 24px;border-radius:999px;justify-content:space-between;font:500 17px/1 var(--body);text-decoration:none}
+  .hero-copy .actions .hbtn{background:var(--on-night);color:var(--night);border:1px solid var(--on-night)}
+  .hero-copy .actions .hlink{border:1px solid rgba(255,255,255,.75);color:var(--on-night);background:rgba(10,14,24,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .hero-copy .actions .hlink:hover{text-decoration:none}
+}
+
+/* footer social icons */
+.foot>div:has(.socials){min-width:200px}
+@media(max-width:760px){.foot>div:has(.socials){grid-column:1/-1}}
+.socials{display:flex;flex-wrap:nowrap;gap:8px}
+.socials a{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--night-line);color:var(--on-night);transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.socials a:hover{background:var(--on-night);color:var(--night);border-color:var(--on-night)}
+.socials svg{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){.socials a{transition:none}}
 </style>
 </head>
 <body>
@@ -624,7 +642,7 @@ a,button,summary{touch-action:manipulation}
     </div>
     <div><h3>Explore</h3><ul><li><a href="#about">About Chris</a></li><li><a href="#method">Method</a></li><li><a href="#work">Coaching</a></li><li><a href="#work">Speaking</a></li></ul></div>
     <div><h3>Access</h3><ul><li><a href="https://calendly.com/chrismrushing/30min">Book a call</a></li><li><a href="https://www.amazon.com/dp/B0GG5ZZ3CH">My Two Cents</a></li><li><a href="https://calendly.com/chrismrushing/30min">Contact</a></li></ul></div>
-    <div><h3>Connect</h3><ul><li><a href="https://www.instagram.com/rushfitnessnyc/">Instagram</a></li><li><a href="https://www.youtube.com/@chrismichaelrushing5434">YouTube</a></li><li><a href="https://www.tiktok.com/@chris.michael.rushing">TikTok</a></li><li><a href="https://www.linkedin.com/in/chris-michael-rushing/">LinkedIn</a></li></ul></div>
+    <div><h3>Connect</h3><div class="socials"><a href="https://www.instagram.com/rushfitnessnyc/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.youtube.com/@chrismichaelrushing5434" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://www.tiktok.com/@chris.michael.rushing" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7 7 0 0 1-3.9-1.2v6.1A5.7 5.7 0 1 1 10.9 9v3.1a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg></a><a href="https://www.linkedin.com/in/chris-michael-rushing/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1.8 6.8V18h2.7V9.8zM7.15 5.6a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1zM10.2 9.8V18h2.7v-4.3c0-1.2.4-2 1.5-2s1.4.9 1.4 2V18h2.7v-4.9c0-2.4-1.3-3.5-3.1-3.5-1.4 0-2.1.7-2.5 1.3V9.8z"/></svg></a></div></div>
   </div>
   <div class="marquee" aria-hidden="true">
     <div class="track"><span>One life. You must decide.</span><span>One life. You must decide.</span><span>One life. You must decide.</span><span>One life. You must decide.</span></div>
