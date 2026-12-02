@@ -774,8 +774,21 @@ a,button,summary{touch-action:manipulation}
 }
 .bsec.lit .bk::before{animation:bkshine 1.3s cubic-bezier(.4,0,.2,1) 1.85s 1 both}
 @media(prefers-reduced-motion:reduce){.bsec .bk-wrap,.bsec .bk-wrap::before,.bsec .bk-wrap::after{transition:none!important;animation:none!important}.bsec.b-pre .bk-wrap{clip-path:none}.bsec.b-pre .bk-wrap::before,.bsec.b-pre .bk-wrap::after{opacity:1;transform:none}}
+
+/* line-by-line text reveal */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .04em .16em;margin:-.12em -.04em -.16em}
+.wd>i{display:inline-block;font-style:normal;transform:translateY(118%);transition:transform .95s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0s) + var(--l,0)*.14s + var(--k,0)*.03s)}
+.ls.in .wd>i{transform:none}
+html.ls-on:not(.ls-fail) .hero-copy :is(h1 .ln,.body,.hcred):not(.ls){visibility:hidden}
+html.ls-on:not(.ls-fail) .hero-copy .actions:not(.fu-in){opacity:0;transform:translateY(18px)}
+.hero-copy .actions.fu-in{transition:opacity .8s ease .95s,transform .9s cubic-bezier(.16,1,.3,1) .95s}
+html.ls-on:not(.ls-fail) .fu-pre{opacity:0;transform:translateY(16px)}
+.fu-go{transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+#about.rv-pre .text>h2,#about.rv-pre .text>p{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.wd>i{transform:none!important;transition:none!important}}
 </style>
 <link rel="preload" as="image" href="book-cover.jpg" fetchpriority="low">
+<script>try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var h=document.documentElement;h.classList.add('ls-on');setTimeout(function(){if(!h.classList.contains('ls-ready'))h.classList.add('ls-fail')},2500)}}catch(e){}</script>
 </head>
 <body>
 
@@ -1321,6 +1334,35 @@ if(!rm&&'IntersectionObserver' in window){b.classList.add('b-pre');var tg=b.quer
 var w=b.querySelector('.bk-wrap');if(w&&!rm&&matchMedia('(hover:hover) and (pointer:fine)').matches){var t;
 w.addEventListener('pointermove',function(e){var r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.classList.add('tilt');w.style.setProperty('--ry',(x*22)+'deg');w.style.setProperty('--rx',(-y*14)+'deg');clearTimeout(t)});
 w.addEventListener('pointerleave',function(){w.style.setProperty('--ry','0deg');w.style.setProperty('--rx','0deg');t=setTimeout(function(){w.classList.remove('tilt')},200)})}
+})();
+</script>
+
+<script>
+(function(){
+var root=document.documentElement;if(!root.classList.contains('ls-on'))return;
+var T=[['.hero-copy h1 .ln:nth-of-type(1)',.15],['.hero-copy h1 .ln:nth-of-type(2)',.4],['.hero-copy .body',.75],['.hero-copy .hcred',1.1],
+ ['.mission h2',0],['#about h2',.45],['#about .text>p:nth-of-type(1)',.6],['#about .text>p:nth-of-type(2)',.8],
+ ['.headrow h2',0],['.headrow>p',.15],['.pod-text h3',0],['footer .foot p.muted',0]];
+var F=['.headrow .tag','.mission .tag','.headrow .link','.mission .btn'];
+function split(el){(function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+  if(c.nodeType===3){var fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;
+    if(/^\s+$/.test(t))fr.appendChild(document.createTextNode(' '));else{var w=document.createElement('span');w.className='wd';var i=document.createElement('i');i.textContent=t;w.appendChild(i);fr.appendChild(w)}});c.replaceWith(fr)}
+  else if(c.nodeType===1&&!c.hasAttribute('aria-hidden'))walk(c)})})(el);el.classList.add('ls')}
+function lines(el){var ws=[].slice.call(el.querySelectorAll('.wd')).filter(function(w){return w.offsetParent!==null});var last=null,l=-1,k=0;
+  ws.forEach(function(w){var t=w.getBoundingClientRect().top;if(last===null||Math.abs(t-last)>4){l++;k=0;last=t}w.style.setProperty('--l',l);w.style.setProperty('--k',k++)})}
+function go(el,d){el.style.setProperty('--d',d+'s');lines(el);el.classList.add('in')}
+var els=[];T.forEach(function(p){document.querySelectorAll(p[0]).forEach(function(el){if(el.closest('.bk-text,.stories,.offers,.pcards'))return;split(el);els.push({el:el,d:p[1],hero:!!el.closest('.hero-copy')})})});
+var fus=[];F.forEach(function(q,qi){document.querySelectorAll(q).forEach(function(el){el.classList.add('fu-pre');fus.push(el)})});
+var heroGo=function(){els.filter(function(x){return x.hero}).forEach(function(x){go(x.el,x.d)});var a=document.querySelector('.hero-copy .actions');a&&requestAnimationFrame(function(){a.classList.add('fu-in')})};
+var started=false;function start(){if(started)return;started=true;root.classList.add('ls-ready');heroGo()}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(start)});setTimeout(start,900);
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var x=e.target;io.unobserve(x);
+    if(x._ls){go(x,x._ls.d)}else{x.classList.remove('fu-pre');x.classList.add('fu-go')}})},{rootMargin:'0px 0px -10% 0px'});
+  els.forEach(function(x){if(!x.hero){x.el._ls=x;io.observe(x.el)}});
+  fus.forEach(function(el){io.observe(el)});
+}else{els.forEach(function(x){if(!x.hero)go(x.el,0)});fus.forEach(function(el){el.classList.remove('fu-pre')})}
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){els.forEach(function(x){if(x.el.classList.contains('in'))lines(x.el)})},200)});
 })();
 </script>
 </body>
