@@ -775,12 +775,6 @@ a,button,summary{touch-action:manipulation}
 .bsec.lit .bk::before{animation:bkshine 1.3s cubic-bezier(.4,0,.2,1) 1.85s 1 both}
 @media(prefers-reduced-motion:reduce){.bsec .bk-wrap,.bsec .bk-wrap::before,.bsec .bk-wrap::after{transition:none!important;animation:none!important}.bsec.b-pre .bk-wrap{clip-path:none}.bsec.b-pre .bk-wrap::before,.bsec.b-pre .bk-wrap::after{opacity:1;transform:none}}
 
-/* scroll-linked line reveal */
-.wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .04em .16em;margin:-.12em -.04em -.16em}
-.wd>i{display:inline-block;font-style:normal;--wp:clamp(0,calc(var(--p,1)*1.5 - var(--l,0)*.16 - var(--k,0)*.02),1);transform:translate3d(0,calc((1 - var(--wp))*118%),0);will-change:transform}
-.sfu{opacity:var(--p,1);transform:translate3d(0,calc((1 - var(--p,1))*16px),0)}
-#about.rv-pre .text>h2,#about.rv-pre .text>p{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.wd>i{transform:none!important}.sfu{opacity:1!important;transform:none!important}}
 </style>
 <link rel="preload" as="image" href="book-cover.jpg" fetchpriority="low">
 
@@ -1332,32 +1326,5 @@ w.addEventListener('pointerleave',function(){w.style.setProperty('--ry','0deg');
 })();
 </script>
 
-<script>
-(function(){
-if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
-var T=['.mission h2','#about h2','#about .text>p','.headrow h2','.headrow>p','.pod-text h3','footer .foot p.muted'];
-var F=['.headrow .tag','.mission .tag','.headrow .link','.mission .btn'];
-function split(el){(function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
-  if(c.nodeType===3){var fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;
-    if(/^\s+$/.test(t))fr.appendChild(document.createTextNode(' '));else{var w=document.createElement('span');w.className='wd';var i=document.createElement('i');i.textContent=t;w.appendChild(i);fr.appendChild(w)}});c.replaceWith(fr)}
-  else if(c.nodeType===1&&!c.hasAttribute('aria-hidden'))walk(c)})})(el)}
-function lines(el){var last=null,l=-1,k=0;[].slice.call(el.querySelectorAll('.wd')).filter(function(w){return w.offsetParent!==null}).forEach(function(w){var t=w.getBoundingClientRect().top;if(last===null||Math.abs(t-last)>4){l++;k=0;last=t}w.style.setProperty('--l',l);w.style.setProperty('--k',k++)})}
-var items=[];
-T.forEach(function(q){document.querySelectorAll(q).forEach(function(el){if(el.closest('.hero,.bk-text,.stories,.offers,.pcards'))return;split(el);items.push({el:el,t:1})})});
-F.forEach(function(q){document.querySelectorAll(q).forEach(function(el){if(el.closest('.hero'))return;el.classList.add('sfu');items.push({el:el,t:0})})});
-function measure(){items.forEach(function(x){if(x.t)lines(x.el)})}
-var live=new Set(),ticking=false;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target;if(e.isIntersecting)live.add(el);else{live.delete(el);var p=e.boundingClientRect.top<0?1:0;el._p=p;el.style.setProperty('--p',p)}});upd()},{rootMargin:'0px 0px 20% 0px'});
-items.forEach(function(x){x.el._i=x;io.observe(x.el)});
-function upd(){ticking=false;var vh=innerHeight;live.forEach(function(el){var r=el.getBoundingClientRect();
-  var p=(vh*.94-r.top)/(vh*.34);p=p<0?0:p>1?1:p;
-  if(el._p!==p){el._p=p;el.style.setProperty('--p',p.toFixed(3))}})}
-function onS(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
-addEventListener('scroll',onS,{passive:true});
-var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){measure();upd()},150)});
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){measure();upd()});
-measure();upd();
-})();
-</script>
 </body>
 </html>
