@@ -14,7 +14,8 @@
 <link rel="icon" href="avatar.jpg">
 <title>Rush Fitness Global</title>
 <meta name="description" content="Chris Michael Rushing coaches men and teams to get stronger, stay calm under pressure, and lead with discipline.">
-<link rel="preload" as="image" href="hero-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="hero-poster.jpg" fetchpriority="high" media="(min-width:901px)">
+<link rel="preload" as="image" href="hero-poster-m.jpg" fetchpriority="high" media="(max-width:900px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -570,6 +571,8 @@ a,button,summary{touch-action:manipulation}
 #about.rv-go .text>*:nth-child(1){transition-delay:.55s}
 #about.rv-go .text>*:nth-child(2){transition-delay:.7s}
 #about.rv-go .text>*:nth-child(3){transition-delay:.85s}
+#about.rv-go .text>*:nth-child(4){transition-delay:1s}
+#about.rv-go .text>*:nth-child(5){transition-delay:1.15s}
 @media(hover:hover) and (pointer:fine){#about .rv-fig img{transition:transform 1.8s cubic-bezier(.16,1,.3,1)}#about.rv-done .rv-fig:hover img{transform:scale(1.04);transition-duration:.8s}}
 @media(prefers-reduced-motion:reduce){#about.rv-pre .rv-fig,#about.rv-pre .rv-fig img,#about.rv-pre .text>*{clip-path:none;transform:none;opacity:1}}
 
@@ -775,6 +778,22 @@ a,button,summary{touch-action:manipulation}
 .bsec.lit .bk::before{animation:bkshine 1.3s cubic-bezier(.4,0,.2,1) 1.85s 1 both}
 @media(prefers-reduced-motion:reduce){.bsec .bk-wrap,.bsec .bk-wrap::before,.bsec .bk-wrap::after{transition:none!important;animation:none!important}.bsec.b-pre .bk-wrap{clip-path:none}.bsec.b-pre .bk-wrap::before,.bsec.b-pre .bk-wrap::after{opacity:1;transform:none}}
 
+
+/* testimonial cards: no background photos */
+.story{padding-top:30px!important;min-height:0!important;background:var(--night)!important}
+.story::before{display:none}
+
+
+/* about: hover / tap swaps to the Marine photo */
+.flip-fig{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip-fig .alt-img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1);object-position:50% 12%}
+.flip-fig.alt .alt-img{opacity:1}
+.flip-fig .swap-ico{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(10,14,24,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);z-index:2;transition:opacity .4s}
+.flip-fig .swap-ico svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.flip-fig:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.flip-fig:hover .alt-img{opacity:1}.flip-fig .swap-ico{opacity:0}.flip-fig:hover .swap-ico{opacity:0}}
+#about .flip-fig .alt-img{transition:opacity 2.1s cubic-bezier(.45,0,.55,1),transform 1.8s cubic-bezier(.16,1,.3,1)!important}
+@media(prefers-reduced-motion:reduce){.flip-fig .alt-img{transition:none!important}}
 </style>
 <link rel="preload" as="image" href="book-cover.jpg" fetchpriority="low">
 
@@ -812,9 +831,10 @@ a,button,summary{touch-action:manipulation}
 
 <main id="top">
   <section class="hero has-video">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true">
+    <video class="hero-video" autoplay muted playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true">
       <source src="hero.mp4" type="video/mp4">
     </video>
+    <script>(function(){var v=document.querySelector('.hero-video');if(!v)return;var m=matchMedia('(max-width:900px)').matches;v.poster=m?'hero-poster-m.jpg':'hero-poster.jpg';v.src=m?'hero-m.mp4':'hero.mp4';v.load()})();</script>
     <div class="hero-shade" aria-hidden="true"></div>
     <figure class="hero-pic"><img src="chris-seated.jpg" width="649" height="937" alt="Chris Michael Rushing seated against a navy wall, hands steepled"></figure>
     <div class="wrap">
@@ -834,7 +854,7 @@ a,button,summary{touch-action:manipulation}
     <div class="wrap">
       <div class="text">
         <span class="tag">Our mission</span>
-        <h2>Rush Fitness Global helps people rise from pain into purpose, and live lives they’re proud of.</h2>
+        <h2>Rush Fitness Global challenges individuals to look beyond their achievements, examine how they live, and elevate the way they lead themselves, their families and their organizations.</h2>
         <a class="btn" href="#about">Read more</a>
       </div>
       <dl class="stats">
@@ -853,11 +873,12 @@ a,button,summary{touch-action:manipulation}
 
   <section id="about" class="split band">
     <div class="wrap">
-      <figure class="rv-fig"><img src="chris-smile.jpg" width="431" height="600" alt="Chris Michael Rushing smiling, seated in a black jacket and white t-shirt" decoding="async"></figure>
+      <figure class="rv-fig flip-fig" tabindex="0" role="button" aria-pressed="false" aria-label="Chris Michael Rushing. Hover or tap to see him as a young Marine"><img src="chris-smile.jpg" width="431" height="600" alt="Chris Michael Rushing smiling, seated in a black jacket and white t-shirt" decoding="async"><img class="alt-img" src="chris-marine_1.jpg" width="1088" height="1599" alt="Chris Michael Rushing as a young United States Marine in dress blues" decoding="async"><span class="swap-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span></figure>
       <div class="text">
         <h2>Chris Michael Rushing</h2>
-        <p class="muted">Marine veteran, high performance coach, speaker, author and, most importantly, father. Chris came through childhood trauma, poverty, addiction and depression, and has since coached professional athletes, executives and celebrities.</p>
-        <p class="muted">He teaches people to reclaim their power through movement, discipline and radical self-awareness.</p>
+        <p class="muted">United States Marine veteran, high-performance coach, speaker, author and, above all, a father.</p>
+        <p class="muted">For over two decades, I have worked with executives, professional athletes and individuals to develop physical strength, emotional discipline and the self-awareness necessary to lead more powerfully in every aspect of life.</p>
+        <p class="muted">What I teach is not simply theory. It is life lived.</p>
       </div>
     </div>
   </section>
@@ -879,10 +900,10 @@ a,button,summary{touch-action:manipulation}
         <p class="muted" style="max-width:44ch">Move better, get stronger, stay composed.</p>
       </div>
       <ul class="tools">
-          <li data-v="strength" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="3.5" height="8" rx="1"/><rect x="17" y="8" width="3.5" height="8" rx="1"/><path d="M7 12h10M1.8 10.5v3M22.2 10.5v3"/></svg></span><div><h3>Strength</h3><p>Train to be capable when life asks something of you.</p></div></li>
-          <li data-v="breathwork" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span><div><h3>Breathwork</h3><p>Use the breath to stay calm and clear under pressure.</p></div></li>
-          <li data-v="mobility" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M5 9l7 2 7-2M12 11v4l-4 6M12 15l4 6"/></svg></span><div><h3>Mobility</h3><p>Move freely and keep your body working for you.</p></div></li>
-          <li data-v="nutrition" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7"/></svg></span><div><h3>Nutrition</h3><p>Fuel for energy, focus and recovery.</p></div></li>
+          <li data-v="strength" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="3.5" height="8" rx="1"/><rect x="17" y="8" width="3.5" height="8" rx="1"/><path d="M7 12h10M1.8 10.5v3M22.2 10.5v3"/></svg></span><div><h3>Strength</h3><p>Build a powerful body that allows you to remain capable, independent and physically present in the lives of those you love.</p></div></li>
+          <li data-v="breathwork" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span><div><h3>Breathwork</h3><p>Learn to quiet the mind, regulate your emotions and respond to life rather than react to it.</p></div></li>
+          <li data-v="mobility" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M5 9l7 2 7-2M12 11v4l-4 6M12 15l4 6"/></svg></span><div><h3>Mobility</h3><p>Refuse to surrender to time and gravity. Preserve your freedom to move and fully participate in life.</p></div></li>
+          <li data-v="nutrition" tabindex="0"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7"/></svg></span><div><h3>Nutrition</h3><p>Nourishing your body is an act of self-love, not a system of reward and punishment.</p></div></li>
       </ul>
       <div class="actions" style="margin-top:clamp(32px,4vw,48px)"><a class="btn btn-solid" href="https://calendly.com/chrismrushing/30min">Start coaching <span aria-hidden="true">→</span></a></div>
     </div>
@@ -936,19 +957,19 @@ a,button,summary{touch-action:manipulation}
         </div>
       </div>
       <div class="stories">
-        <figure class="story" style="--bg:url(story-1.jpg)">
-          <span class="sbg" aria-hidden="true"></span><span class="qm" aria-hidden="true">“</span>
+        <figure class="story">
+          <span class="qm" aria-hidden="true">“</span>
           <blockquote>Chris’s message of transformation resonated deeply with our audience. His authentic approach and practical strategies made a lasting impact.</blockquote>
           <figcaption><strong>Sarah Johnson</strong>Event Director, Global Leadership Summit</figcaption>
         </figure>
-        <figure class="story" style="--bg:url(story-2.jpg)">
-          <span class="sbg" aria-hidden="true"></span><span class="qm" aria-hidden="true">“</span>
+        <figure class="story">
+          <span class="qm" aria-hidden="true">“</span>
           <blockquote>Working with Chris was exceptional. His professionalism and powerful delivery exceeded all expectations.</blockquote>
           <figcaption><strong>Michael Chen</strong>CEO, Innovation Corp</figcaption>
         </figure>
-        <figure class="story" style="--bg:url(story-3.jpg)">
-          <span class="sbg" aria-hidden="true"></span><span class="qm" aria-hidden="true">“</span>
-          <blockquote>Coaching with Chris brought real structure and consistency back to my routine. His tailored approach noticeably improved my focus, my peace, my strength and energy, and has caused me to learn accountability to myself. I couldn’t recommend him more.</blockquote>
+        <figure class="story">
+          <span class="qm" aria-hidden="true">“</span>
+          <blockquote>Coaching with Chris brought real structure and consistency back to my routine. His tailored approach noticeably improved my focus, my peace, my strength and energy, and has caused me to learn accountability to myself.</blockquote>
           <figcaption><strong>Jason C.</strong>Hedge Fund CIO</figcaption>
         </figure>
       </div>
@@ -1000,7 +1021,7 @@ a,button,summary{touch-action:manipulation}
         <div class="bk-text">
           <span class="tag">The book</span>
           <h2><span class="bt-main">My Two Cents</span><span class="bt-sub">Resilience</span></h2>
-          <p>Short, direct reflections on the discipline to rise, the courage to keep going, and the strength you already have.</p>
+          <p>These are the revelations of a man who has fallen, risen and learned to find beauty and purpose in both. Resilience is not simply our ability to endure life, but our ability to become greater because of it.</p>
           <span class="bk-meta">Published December 2025</span>
           <a class="bk-btn" href="https://www.amazon.com/dp/B0GG5ZZ3CH" target="_blank" rel="noopener">Get the book <span aria-hidden="true">→</span></a>
         </div>
@@ -1020,15 +1041,15 @@ a,button,summary{touch-action:manipulation}
         <article class="offer">
           <div class="ohead"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="3.5" height="8" rx="1"/><rect x="17" y="8" width="3.5" height="8" rx="1"/><path d="M7 12h10M1.8 10.5v3M22.2 10.5v3"/></svg></span><span class="who">For individuals</span></div>
           <h3>One-to-one coaching</h3>
-          <p>Build a body, mind and word that line up.</p>
-          <ul><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Strength and mobility</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Breathwork and emotional control</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Training for an extreme physical event</li></ul>
+          <p>Develop the physical strength, emotional intelligence and personal discipline to become a more powerful leader in your own life.</p>
+          <ul><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Strength and mobility</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Breathwork and emotional accountability</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Training to Age Powerfully</li></ul>
           <a class="obtn" href="https://calendly.com/chrismrushing/30min">Book a call <span aria-hidden="true">→</span></a>
         </article>
         <article class="offer feat" id="speaking">
           <div class="ohead"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span><span class="who">For events</span></div>
           <h3>Keynotes and workshops</h3>
-          <p>Talks shaped to the audience, the moment and the change they want.</p>
-          <ul><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>The Four Alignments</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Discipline removes fear</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Turning breakdown into breakthrough</li></ul>
+          <p>Challenging people to examine how they think, how they live and who they are capable of becoming.</p>
+          <ul><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>The Four Alignments</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Living in fear or living in freedom</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Turning breakdown into breakthrough</li></ul>
           <a class="obtn" href="https://calendly.com/chrismrushing/30min">Book Chris <span aria-hidden="true">→</span></a>
         </article>
         <article class="offer">
@@ -1036,7 +1057,7 @@ a,button,summary{touch-action:manipulation}
           <h3>Corporate wellness</h3>
           <p>Leadership and wellness programs for teams, plus retreats.</p>
           <ul><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Leadership training</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Team building</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Puerto Rico retreats</li></ul>
-          <a class="obtn" href="https://calendly.com/chrismrushing/30min">Enquire <span aria-hidden="true">→</span></a>
+          <a class="obtn" href="https://calendly.com/chrismrushing/30min">Inquire <span aria-hidden="true">→</span></a>
         </article>
       </div>
       <div class="odots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
@@ -1093,6 +1114,8 @@ a,button,summary{touch-action:manipulation}
 {
   const hero=document.querySelector('.hero'),v=hero.querySelector('.hero-video');
   const on=()=>hero.classList.add('has-video');
+  /* opening montage (first 2.54s) plays once; the loop restarts after it */
+  v.addEventListener('ended',()=>{v.currentTime=2.545;const p=v.play();p&&p.catch(()=>{})});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.addEventListener('loadeddata',()=>{v.pause();on()},{once:true})}
   else{v.addEventListener('playing',on,{once:true});v.addEventListener('timeupdate',on,{once:true});if(!v.paused&&v.readyState>2)on()}
   const fail=()=>{hero.classList.remove('has-video');v.remove()};
@@ -1230,6 +1253,18 @@ a,button,summary{touch-action:manipulation}
       box.querySelectorAll('.odo-strip').forEach(st=>{st.style.transform='translateY(-'+st.dataset.steps+'em)'})};
     if(reduce||!('IntersectionObserver' in window)){box.querySelectorAll('.odo-strip').forEach(st=>{st.style.transition='none'});run();}
     else{box.classList.add('pre');const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){requestAnimationFrame(run);io.disconnect()}},{threshold:.35});io.observe(box);}
+  }
+}
+</script>
+
+<script>
+{
+  const f=document.querySelector('.flip-fig');
+  if(f){
+    const set=v=>{f.classList.toggle('alt',v);f.setAttribute('aria-pressed',v)};
+    f.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches)set(!f.classList.contains('alt'))});
+    f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!f.classList.contains('alt'))}});
+    f.addEventListener('focus',()=>{});
   }
 }
 </script>
