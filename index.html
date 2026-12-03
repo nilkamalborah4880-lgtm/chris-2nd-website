@@ -834,7 +834,12 @@ a,button,summary{touch-action:manipulation}
     <video class="hero-video" autoplay muted playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true">
       <source src="hero.mp4" type="video/mp4">
     </video>
-    <script>(function(){var v=document.querySelector('.hero-video');if(!v)return;var m=matchMedia('(max-width:900px)').matches;v.poster=m?'hero-poster-m.jpg':'hero-poster.jpg';v.src=m?'hero-m.mp4':'hero.mp4';v.load()})();</script>
+    <script>(function(){var v=document.querySelector('.hero-video');if(!v)return;var mq=matchMedia('(max-width:900px)');var cur=null;
+function pick(keep){var m=mq.matches;if(cur===m)return;cur=m;var t=keep?v.currentTime:0,was=keep&&!v.paused;
+v.poster=m?'hero-poster-m.jpg':'hero-poster.jpg';v.src=m?'hero-m.mp4':'hero.mp4';v.load();
+if(keep)v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);try{v.currentTime=Math.min(t,Math.max(0,v.duration-.2))}catch(e){}if(was){var p=v.play();p&&p.catch(function(){})}})}
+pick(false);
+var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h):mq.addListener(h)})();</script>
     <div class="hero-shade" aria-hidden="true"></div>
     <figure class="hero-pic"><img src="chris-seated.jpg" width="649" height="937" alt="Chris Michael Rushing seated against a navy wall, hands steepled"></figure>
     <div class="wrap">
