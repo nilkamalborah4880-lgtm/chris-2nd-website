@@ -1312,7 +1312,8 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
   if(row){
     const cards=[...row.querySelectorAll('.up-card')];
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cur=0,visible=false,timer=0,frame=null,started=false;
+    let cur=0,visible=false,timer=0,frame=null,started=false,hover=false,hto=0;
+    const adv=()=>{if(visible)play(hover?cur:cur+1)};
     const stop=()=>{clearTimeout(timer);if(frame){frame.remove();frame=null}cards.forEach(c=>c.classList.remove('live'))};
     const play=i=>{
       stop();cur=(i+cards.length)%cards.length;
@@ -1326,7 +1327,7 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
       f.allow='autoplay; encrypted-media';f.title='Recent upload '+(cur+1);f.tabIndex=-1;f.setAttribute('aria-hidden','true');
       f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}});
       c.appendChild(f);frame=f;c.classList.add('live');
-      timer=setTimeout(()=>{if(visible)play(cur+1)},12000);started=false;
+      timer=setTimeout(adv,12000);started=false;
     };
     window.addEventListener('message',e=>{
       if(!frame||e.source!==frame.contentWindow)return;
@@ -1334,9 +1335,16 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
       if(!d)return;
       const ended=(d.event==='onStateChange'&&d.info===0)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===0)||d.event==='onError';
       const playing=(d.event==='onStateChange'&&d.info===1)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===1);
-      if(playing&&!started&&visible){started=true;clearTimeout(timer);timer=setTimeout(()=>{if(visible)play(cur+1)},5000)}
-      if(ended&&visible)play(cur+1);
+      if(playing&&!started&&visible){started=true;clearTimeout(timer);if(!hover)timer=setTimeout(adv,5000)}
+      if(ended&&visible)play(hover?cur:cur+1);
     });
+    if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+      cards.forEach((c,k)=>{
+        c.addEventListener('pointerenter',()=>{hover=true;clearTimeout(hto);hto=setTimeout(()=>{visible=true;if(k!==cur||!frame)play(k);else clearTimeout(timer)},140)});
+        c.addEventListener('pointerleave',()=>{clearTimeout(hto)});
+      });
+      row.addEventListener('pointerleave',()=>{clearTimeout(hto);hover=false;if(visible&&frame){clearTimeout(timer);timer=setTimeout(adv,5000)}});
+    }
     cards.forEach((c,k)=>c.addEventListener('click',()=>{if(k===cur&&frame)return;visible=true;play(k)}));
     if('IntersectionObserver' in window&&!still){
       new IntersectionObserver(([e])=>{
