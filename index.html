@@ -790,15 +790,17 @@ a,button,summary{touch-action:manipulation}
 .flip-fig.alt .alt-img{opacity:1}
 .flip-fig .swap-ico{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(10,14,24,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);z-index:2;transition:opacity .4s}
 .flip-fig .swap-ico svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.up-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-.up-card{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:1px solid var(--night-line);border-radius:var(--r);overflow:hidden;cursor:pointer;background:radial-gradient(120% 90% at 30% 20%,#2a3753 0%,var(--night-2) 55%,var(--night) 100%);-webkit-tap-highlight-color:transparent}
+.up-row{display:grid;grid-template-columns:1.9fr 1fr 1fr 1fr 1fr;gap:16px;height:clamp(420px,39vw,580px);transition:grid-template-columns .7s cubic-bezier(.22,.8,.22,1)}
+.up-card{position:relative;display:block;width:100%;height:100%;min-width:0;padding:0;border:1px solid var(--night-line);border-radius:calc(var(--r) + 4px);overflow:hidden;cursor:pointer;background:radial-gradient(120% 90% at 30% 20%,#2a3753 0%,var(--night-2) 55%,var(--night) 100%);transition:box-shadow .7s ease;-webkit-tap-highlight-color:transparent}
+.up-card.on{box-shadow:0 40px 90px -40px rgba(110,140,255,.45)}
+.up-count{font-size:15px;color:var(--on-night-muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .up-card img,.up-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .up-card iframe{pointer-events:none}
 .up-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;background:rgba(244,242,238,.92);box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:opacity .3s ease}
 .up-play svg{width:22px;height:22px;fill:var(--night);margin-left:3px}
 .up-card.live .up-play{opacity:0}
 .up-card:focus-visible{outline:2px solid var(--on-night);outline-offset:3px}
-@media(max-width:900px){.up-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}.up-row::-webkit-scrollbar{display:none}.up-card{flex:0 0 62%;max-width:280px;scroll-snap-align:center}}
+@media(max-width:900px){.up-row{height:auto;transition:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}.up-row::-webkit-scrollbar{display:none}.up-card{flex:0 0 62%;max-width:280px;height:auto;aspect-ratio:9/16;scroll-snap-align:center}}
 .flip-fig{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .flip-fig:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @media(hover:hover) and (pointer:fine){.flip-fig:hover .alt-img{opacity:1}.flip-fig .swap-ico{opacity:0}.flip-fig:hover .swap-ico{opacity:0}}
@@ -1049,6 +1051,7 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
           <span class="tag">Latest</span>
           <h2>Recent uploads</h2>
         </div>
+        <span class="up-count" id="up-count" aria-hidden="true">01 / 05</span>
       </div>
       <div class="up-row" id="up-row">
         <button class="up-card" type="button" data-id="YDVYNTSj07M" aria-label="Play short 1 of 5">
@@ -1314,8 +1317,10 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
     const play=i=>{
       stop();cur=(i+cards.length)%cards.length;
       cards.forEach((c,k)=>c.classList.toggle('on',k===cur));
+      row.style.gridTemplateColumns=cards.map((_,k)=>k===cur?'1.9fr':'1fr').join(' ');
+      const ct=document.getElementById('up-count');if(ct)ct.textContent=String(cur+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
       const c=cards[cur];
-      if(window.matchMedia('(max-width:900px)').matches){const left=c.offsetLeft-(row.clientWidth-c.clientWidth)/2;row.scrollTo({left,behavior:'smooth'})}
+      if(window.matchMedia('(max-width:900px)').matches){row.style.gridTemplateColumns='';const left=c.offsetLeft-(row.clientWidth-c.clientWidth)/2;row.scrollTo({left,behavior:'smooth'})}
       const f=document.createElement('iframe');
       f.src='https://www.youtube-nocookie.com/embed/'+c.dataset.id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin='+encodeURIComponent(location.origin);
       f.allow='autoplay; encrypted-media';f.title='Recent upload '+(cur+1);f.tabIndex=-1;f.setAttribute('aria-hidden','true');
