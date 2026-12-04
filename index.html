@@ -1312,7 +1312,7 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
   if(row){
     const cards=[...row.querySelectorAll('.up-card')];
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cur=0,visible=false,timer=0,frame=null;
+    let cur=0,visible=false,timer=0,frame=null,started=false;
     const stop=()=>{clearTimeout(timer);if(frame){frame.remove();frame=null}cards.forEach(c=>c.classList.remove('live'))};
     const play=i=>{
       stop();cur=(i+cards.length)%cards.length;
@@ -1326,13 +1326,15 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
       f.allow='autoplay; encrypted-media';f.title='Recent upload '+(cur+1);f.tabIndex=-1;f.setAttribute('aria-hidden','true');
       f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}});
       c.appendChild(f);frame=f;c.classList.add('live');
-      timer=setTimeout(()=>{if(visible)play(cur+1)},200000);
+      timer=setTimeout(()=>{if(visible)play(cur+1)},12000);started=false;
     };
     window.addEventListener('message',e=>{
       if(!frame||e.source!==frame.contentWindow)return;
       let d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}
       if(!d)return;
       const ended=(d.event==='onStateChange'&&d.info===0)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===0)||d.event==='onError';
+      const playing=(d.event==='onStateChange'&&d.info===1)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===1);
+      if(playing&&!started&&visible){started=true;clearTimeout(timer);timer=setTimeout(()=>{if(visible)play(cur+1)},5000)}
       if(ended&&visible)play(cur+1);
     });
     cards.forEach((c,k)=>c.addEventListener('click',()=>{if(k===cur&&frame)return;visible=true;play(k)}));
