@@ -790,6 +790,15 @@ a,button,summary{touch-action:manipulation}
 .flip-fig.alt .alt-img{opacity:1}
 .flip-fig .swap-ico{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(10,14,24,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);z-index:2;transition:opacity .4s}
 .flip-fig .swap-ico svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.up-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.up-card{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:1px solid var(--night-line);border-radius:var(--r);overflow:hidden;cursor:pointer;background:radial-gradient(120% 90% at 30% 20%,#2a3753 0%,var(--night-2) 55%,var(--night) 100%);-webkit-tap-highlight-color:transparent}
+.up-card img,.up-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.up-card iframe{pointer-events:none}
+.up-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;background:rgba(244,242,238,.92);box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:opacity .3s ease}
+.up-play svg{width:22px;height:22px;fill:var(--night);margin-left:3px}
+.up-card.live .up-play{opacity:0}
+.up-card:focus-visible{outline:2px solid var(--on-night);outline-offset:3px}
+@media(max-width:900px){.up-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}.up-row::-webkit-scrollbar{display:none}.up-card{flex:0 0 62%;max-width:280px;scroll-snap-align:center}}
 .flip-fig{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .flip-fig:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @media(hover:hover) and (pointer:fine){.flip-fig:hover .alt-img{opacity:1}.flip-fig .swap-ico{opacity:0}.flip-fig:hover .swap-ico{opacity:0}}
@@ -872,7 +881,7 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
   </section>
 
   <div class="marquee marquee-light" aria-hidden="true">
-    <div class="track"><span>Rising from pain into purpose.</span><span>Rising from pain into purpose.</span><span>Rising from pain into purpose.</span><span>Rising from pain into purpose.</span></div>
+    <div class="track"><span>You have one life you decide</span><span>You have one life you decide</span><span>You have one life you decide</span><span>You have one life you decide</span></div>
   </div>
 
 
@@ -1033,6 +1042,39 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
     </div>
   </section>
 
+  <section id="uploads" class="band dark uploads">
+    <div class="wrap">
+      <div class="headrow">
+        <div class="text">
+          <span class="tag">Latest</span>
+          <h2>Recent uploads</h2>
+        </div>
+      </div>
+      <div class="up-row" id="up-row">
+        <button class="up-card" type="button" data-id="YDVYNTSj07M" aria-label="Play short 1 of 5">
+          <img src="https://i.ytimg.com/vi/YDVYNTSj07M/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <span class="up-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </button>
+        <button class="up-card" type="button" data-id="EwirsrdN54E" aria-label="Play short 2 of 5">
+          <img src="https://i.ytimg.com/vi/EwirsrdN54E/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <span class="up-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </button>
+        <button class="up-card" type="button" data-id="kCdG5WWfzr0" aria-label="Play short 3 of 5">
+          <img src="https://i.ytimg.com/vi/kCdG5WWfzr0/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <span class="up-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </button>
+        <button class="up-card" type="button" data-id="IeyWgLAxxF8" aria-label="Play short 4 of 5">
+          <img src="https://i.ytimg.com/vi/IeyWgLAxxF8/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <span class="up-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </button>
+        <button class="up-card" type="button" data-id="EHPzq1c0ucU" aria-label="Play short 5 of 5">
+          <img src="https://i.ytimg.com/vi/EHPzq1c0ucU/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <span class="up-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <section id="work" class="band">
     <div class="wrap">
       <div class="headrow">
@@ -1080,12 +1122,12 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
     <div><h3>Connect</h3><div class="socials"><a href="https://www.instagram.com/rushfitnessnyc/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.youtube.com/@chrismichaelrushing5434" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://www.tiktok.com/@chris.michael.rushing" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7 7 0 0 1-3.9-1.2v6.1A5.7 5.7 0 1 1 10.9 9v3.1a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg></a><a href="https://www.linkedin.com/in/chris-michael-rushing/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1.8 6.8V18h2.7V9.8zM7.15 5.6a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1zM10.2 9.8V18h2.7v-4.3c0-1.2.4-2 1.5-2s1.4.9 1.4 2V18h2.7v-4.9c0-2.4-1.3-3.5-3.1-3.5-1.4 0-2.1.7-2.5 1.3V9.8z"/></svg></a></div></div>
   </div>
   <div class="marquee" aria-hidden="true">
-    <div class="track"><span>Rising from pain into purpose.</span><span>Rising from pain into purpose.</span><span>Rising from pain into purpose.</span><span>Rising from pain into purpose.</span></div>
+    <div class="track"><span>You have one life you decide</span><span>You have one life you decide</span><span>You have one life you decide</span><span>You have one life you decide</span></div>
   </div>
   <div class="wrap legal"><span>© 2026 Rush Fitness Global</span><a href="mailto:chrismrushing@gmail.com">chrismrushing@gmail.com</a></div>
 </footer>
 
-<div class="mbook"><a href="https://calendly.com/chrismrushing/30min">Book a free call <span aria-hidden="true">→</span></a></div>
+<div class="mbook"><a href="https://calendly.com/chrismrushing/30min">Inquire about coaching <span aria-hidden="true">→</span></a></div>
 <script>
 {
   const m=document.querySelector('.menu');
@@ -1257,6 +1299,45 @@ var h=function(){pick(true)};mq.addEventListener?mq.addEventListener('change',h)
       box.querySelectorAll('.odo-strip').forEach(st=>{st.style.transform='translateY(-'+st.dataset.steps+'em)'})};
     if(reduce||!('IntersectionObserver' in window)){box.querySelectorAll('.odo-strip').forEach(st=>{st.style.transition='none'});run();}
     else{box.classList.add('pre');const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){requestAnimationFrame(run);io.disconnect()}},{threshold:.35});io.observe(box);}
+  }
+}
+</script>
+
+<script>
+{
+  const row=document.getElementById('up-row');
+  if(row){
+    const cards=[...row.querySelectorAll('.up-card')];
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur=0,visible=false,timer=0,frame=null;
+    const stop=()=>{clearTimeout(timer);if(frame){frame.remove();frame=null}cards.forEach(c=>c.classList.remove('live'))};
+    const play=i=>{
+      stop();cur=(i+cards.length)%cards.length;
+      cards.forEach((c,k)=>c.classList.toggle('on',k===cur));
+      const c=cards[cur];
+      if(window.matchMedia('(max-width:900px)').matches){const left=c.offsetLeft-(row.clientWidth-c.clientWidth)/2;row.scrollTo({left,behavior:'smooth'})}
+      const f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+c.dataset.id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+      f.allow='autoplay; encrypted-media';f.title='Recent upload '+(cur+1);f.tabIndex=-1;f.setAttribute('aria-hidden','true');
+      f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}});
+      c.appendChild(f);frame=f;c.classList.add('live');
+      timer=setTimeout(()=>{if(visible)play(cur+1)},200000);
+    };
+    window.addEventListener('message',e=>{
+      if(!frame||e.source!==frame.contentWindow)return;
+      let d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}
+      if(!d)return;
+      const ended=(d.event==='onStateChange'&&d.info===0)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===0)||d.event==='onError';
+      if(ended&&visible)play(cur+1);
+    });
+    cards.forEach((c,k)=>c.addEventListener('click',()=>{if(k===cur&&frame)return;visible=true;play(k)}));
+    if('IntersectionObserver' in window&&!still){
+      new IntersectionObserver(([e])=>{
+        if(e.isIntersecting&&!visible){visible=true;play(cur)}
+        else if(!e.isIntersecting&&visible){visible=false;stop()}
+      },{threshold:.45}).observe(row);
+    }
+    cards[0].classList.add('on');
   }
 }
 </script>
